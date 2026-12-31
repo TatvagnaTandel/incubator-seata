@@ -112,16 +112,17 @@ public class BenchmarkConfigLoader {
         if (StringUtils.isNotEmpty(mode)) {
             config.setMode(mode);
         }
-        if (targetTps != null && targetTps > 0) {
+        // Preserve explicitly supplied numeric values for validation by BenchmarkConfig.
+        if (targetTps != null) {
             config.setTargetTps(targetTps);
         }
-        if (threads != null && threads > 0) {
+        if (threads != null) {
             config.setThreads(threads);
         }
-        if (duration != null && duration > 0) {
+        if (duration != null) {
             config.setDuration(duration);
         }
-        if (warmupDuration != null && warmupDuration >= 0) {
+        if (warmupDuration != null) {
             config.setWarmupDuration(warmupDuration);
         }
         if (StringUtils.isNotEmpty(applicationId)) {
@@ -130,10 +131,10 @@ public class BenchmarkConfigLoader {
         if (StringUtils.isNotEmpty(txServiceGroup)) {
             config.setTxServiceGroup(txServiceGroup);
         }
-        if (rollbackPercentage != null && rollbackPercentage >= 0 && rollbackPercentage <= 100) {
+        if (rollbackPercentage != null) {
             config.setRollbackPercentage(rollbackPercentage);
         }
-        if (branches != null && branches >= 0) {
+        if (branches != null) {
             config.setBranches(branches);
         }
         if (StringUtils.isNotEmpty(sagaShape)) {
@@ -151,7 +152,7 @@ public class BenchmarkConfigLoader {
         if (StringUtils.isNotEmpty(sagaTimeoutStep)) {
             config.setSagaTimeoutStep(sagaTimeoutStep);
         }
-        if (sagaTimeoutMs != null && sagaTimeoutMs >= 0) {
+        if (sagaTimeoutMs != null) {
             config.setSagaTimeoutMs(sagaTimeoutMs);
         }
         return config;
